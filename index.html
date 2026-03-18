@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Belajar Mandarin - 家庭生活中文 (Offline Ready)</title>
+    <title>Belajar Mandarin - 家庭生活中文 (Update 37)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- React & ReactDOM -->
@@ -40,14 +40,13 @@
         };
 
         const App = () => {
-            // 預先翻譯好的 38 組資料
-            // 標音規則：zh->c, j->c, q->ch, x->sy, ch->kh, sh->sy, r->l, z->s, c->s, ian->ien, chi->che, shi->sye
+            // 您提供的新 37 組資料 (更新版)
             const householdData = [
                 { char: "洗菜", indo: "Mencuci sayur", phonetic: "Syi Sai" },
                 { char: "切菜", indo: "Memotong sayur", phonetic: "Chie Sai" },
                 { char: "削皮", indo: "Mengupas kulit", phonetic: "Syiao Pi" },
                 { char: "切絲", indo: "Iris tipis (memanjang)", phonetic: "Chie Si" },
-                { char: "切丁", indo: "Potong dadu", phonetic: "Chie Ting" },
+                { char: "切塊", indo: "Potong besar/kotak", phonetic: "Chie Khuai" },
                 { char: "切片", indo: "Mengiris tipis", phonetic: "Chie Phien" },
                 { char: "開火", indo: "Menyalakan api", phonetic: "Khai Huo" },
                 { char: "關火", indo: "Mematikan api", phonetic: "Kuan Huo" },
@@ -58,32 +57,30 @@
                 { char: "蒸魚", indo: "Mengukus ikan", phonetic: "Ceng Yu" },
                 { char: "炸雞", indo: "Menggoreng ayam", phonetic: "Ca Ci" },
                 { char: "煎蛋", indo: "Menggoreng telur", phonetic: "Cien Tan" },
-                { char: "切水果", indo: "Memotong buah", phonetic: "Chie Syui Kuo" },
-                { char: "調味", indo: "Memberi bumbu", phonetic: "Thiao Wei" },
+                { char: "燉肉", indo: "Merebus daging (slow cook)", phonetic: "Tun Rou" },
+                { char: "放鹽", indo: "Masukkan garam", phonetic: "Fang Yen" },
                 { char: "撈起來", indo: "Mengangkat makanan", phonetic: "Lao Chi Lai" },
                 { char: "洗碗", indo: "Mencuci piring", phonetic: "Syi Wan" },
-                { char: "收拾桌面", indo: "Merapikan meja", phonetic: "Syou Sye Cuo Mien" },
+                { char: "桌子擦一擦", indo: "Lap meja", phonetic: "Cuo Si Sa Yi Sa" },
                 { char: "掃地", indo: "Menyapu lantai", phonetic: "Sao Ti" },
                 { char: "拖地", indo: "Mengepel lantai", phonetic: "Thuo Ti" },
-                { char: "吸塵", indo: "Menyedot debu", phonetic: "Syi Khen" },
-                { char: "抹桌子", indo: "Mengelap meja", phonetic: "Mo Cuo Si" },
+                { char: "吸地板", indo: "Vakum lantai", phonetic: "Syi Ti Pan" },
                 { char: "擦窗戶", indo: "Mengelap jendela", phonetic: "Sa Chuang Hu" },
                 { char: "倒垃圾", indo: "Membuang sampah", phonetic: "Tao La Ci" },
-                { char: "分類垃圾", indo: "Memilah sampah", phonetic: "Fen Lei La Ci" },
                 { char: "換垃圾袋", indo: "Ganti kantong sampah", phonetic: "Huan La Ci Tai" },
+                { char: "丟回收", indo: "Buang sampah daur ulang", phonetic: "Tiu Hui Syou" },
                 { char: "換床單", indo: "Ganti sprei", phonetic: "Huan Chuang Tan" },
                 { char: "洗衣服", indo: "Mencuci baju", phonetic: "Syi Yi Fu" },
-                { char: "晾衣服", indo: "Menjemur baju", phonetic: "Liang Yi Fu" },
+                { char: "曬衣服", indo: "Menjemur baju", phonetic: "Sai Yi Fu" },
                 { char: "摺衣服", indo: "Melipat baju", phonetic: "Ce Yi Fu" },
                 { char: "燙衣服", indo: "Menyetrika baju", phonetic: "Thang Yi Fu" },
-                { char: "整理客廳", indo: "Merapikan ruang tamu", phonetic: "Ceng Li Khe Thing" },
-                { char: "刷馬桶", indo: "Menyikat toilet", phonetic: "Syua Ma Thung" },
+                { char: "餐桌可以收了", indo: "Meja makan boleh dirapikan", phonetic: "Shan Cuo Khe Yi Syou Le" },
+                { char: "洗馬桶", indo: "Menyikat toilet", phonetic: "Syi Ma Thung" },
                 { char: "洗浴室", indo: "Membersihkan kamar mandi", phonetic: "Syi Yu Sye" },
-                { char: "清理冰箱", indo: "Membersihkan kulkas", phonetic: "Ching Li Ping Syiang" },
-                { char: "除塵", indo: "Membersihkan debu", phonetic: "Khu Khen" }
+                { char: "上去拿東西", indo: "Naik ke atas ambil barang", phonetic: "Shang Chi Na Tung Syi" },
+                { char: "太早了", indo: "Terlalu pagi / awal", phonetic: "Thai Cao Le" }
             ];
 
-            // 記錄使用者練習過的項目
             const [completedIds, setCompletedIds] = useState([]);
 
             const toggleComplete = (idx) => {
@@ -99,7 +96,7 @@
                 window.speechSynthesis.cancel();
                 const utterance = new SpeechSynthesisUtterance(text);
                 utterance.lang = 'zh-CN';
-                utterance.rate = 0.8; // 稍微放慢速度方便學習
+                utterance.rate = 0.8;
                 window.speechSynthesis.speak(utterance);
             };
 
@@ -109,7 +106,7 @@
             return (
                 <div className="min-h-screen p-4 md:p-8">
                     <div className="max-w-4xl mx-auto pb-20">
-                        {/* 頂部固定進度條 */}
+                        {/* 頂部進度條 */}
                         <div className="fixed top-0 left-0 w-full h-1 bg-slate-200 z-50">
                             <div 
                                 className="h-full bg-emerald-500 transition-all duration-500" 
@@ -117,7 +114,6 @@
                             />
                         </div>
 
-                        {/* 標題欄 */}
                         <header className="mb-8 bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6">
                             <div className="flex items-center gap-4">
                                 <div className="bg-emerald-600 p-4 rounded-3xl text-white shadow-lg flex items-center justify-center">
@@ -125,64 +121,33 @@
                                 </div>
                                 <div className="text-left">
                                     <h1 className="text-3xl font-black text-slate-900 leading-tight">家庭生活中文</h1>
-                                    <p className="text-emerald-600 font-bold text-sm">
-                                        Latihan: {completedCount} / {totalCount} Selesai
-                                    </p>
+                                    <p className="text-emerald-600 font-bold text-sm">Latihan: {completedCount} / {totalCount} Selesai</p>
                                 </div>
-                            </div>
-                            <div className="flex items-center gap-2 bg-emerald-50 px-6 py-3 rounded-2xl">
-                                <Icon name="Sparkles" className="text-emerald-600" size={20} />
-                                <span className="text-emerald-700 font-black text-sm uppercase">Siap Belajar!</span>
                             </div>
                         </header>
 
-                        {/* 說明文字 */}
-                        <div className="mb-8 px-4 text-left">
-                            <div className="bg-amber-50 border border-amber-100 rounded-2xl p-4 flex items-start gap-3">
-                                <Icon name="Info" className="text-amber-500 shrink-0" size={20} />
-                                <p className="text-xs text-amber-800 font-medium leading-relaxed">
-                                    Klik tombol <span className="font-bold">"Dengarkan"</span> untuk suara Mandarin asli. 
-                                    Gunakan ejaan biru untuk cara baca yang mudah.
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* 38 組列表 */}
                         <div className="space-y-4">
                             {householdData.map((item, idx) => (
-                                <div 
-                                    key={idx} 
-                                    className={`bg-white rounded-[2rem] p-6 border transition-all duration-300 ${completedIds.includes(idx) ? 'card-completed' : 'border-slate-200 shadow-sm'}`}
-                                >
+                                <div key={idx} className={`bg-white rounded-[2rem] p-6 border transition-all duration-300 ${completedIds.includes(idx) ? 'card-completed' : 'border-slate-200 shadow-sm'}`}>
                                     <div className="flex flex-col md:flex-row gap-6 items-center">
-                                        {/* 左側：中文與按鈕 */}
                                         <div className="flex-1 w-full text-left">
                                             <div className="flex items-center gap-3 mb-2">
                                                 <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">#{idx + 1}</span>
                                                 <h2 className="text-4xl font-black text-slate-800 tracking-tight">{item.char}</h2>
                                             </div>
                                             <div className="flex gap-4">
-                                                <button 
-                                                    onClick={() => speak(item.char)} 
-                                                    className="text-xs font-black uppercase tracking-widest text-blue-600 hover:text-blue-800 flex items-center gap-1"
-                                                >
+                                                <button onClick={() => speak(item.char)} className="text-xs font-black uppercase tracking-widest text-blue-600 hover:text-blue-800 flex items-center gap-1">
                                                     <Icon name="Volume2" size={14} /> Dengarkan
                                                 </button>
-                                                <button 
-                                                    onClick={() => toggleComplete(idx)} 
-                                                    className={`text-xs font-black uppercase tracking-widest flex items-center gap-1 ${completedIds.includes(idx) ? 'text-emerald-600' : 'text-slate-400 hover:text-emerald-500'}`}
-                                                >
+                                                <button onClick={() => toggleComplete(idx)} className={`text-xs font-black uppercase tracking-widest flex items-center gap-1 ${completedIds.includes(idx) ? 'text-emerald-600' : 'text-slate-400 hover:text-emerald-500'}`}>
                                                     <Icon name={completedIds.includes(idx) ? "CheckCircle" : "Circle"} size={14} /> 
-                                                    {completedIds.includes(idx) ? "Selesai" : "Tandai Selesai"}
+                                                    {completedIds.includes(idx) ? "Selesai" : "Tandai"}
                                                 </button>
                                             </div>
                                         </div>
                                         
-                                        {/* 右側：翻譯與標音 */}
                                         <div className="flex-1 w-full bg-slate-50/50 rounded-2xl p-5 flex flex-col justify-center text-left">
-                                            <p className="text-xl font-bold text-slate-600 italic mb-3 leading-tight">
-                                                "{item.indo}"
-                                            </p>
+                                            <p className="text-xl font-bold text-slate-600 italic mb-3 leading-tight">"{item.indo}"</p>
                                             <div className="flex flex-wrap gap-2">
                                                 {item.phonetic.split(' ').map((p, i) => (
                                                     <div key={i} className="bg-white px-4 py-2 rounded-xl border border-emerald-100 shadow-sm">
@@ -196,12 +161,11 @@
                             ))}
                         </div>
 
-                        {/* 底部總結 */}
                         <div className="mt-12 text-center pb-10">
                             <div className="inline-block bg-slate-900 text-white px-10 py-5 rounded-[2rem] shadow-2xl">
                                 <p className="text-sm font-bold tracking-widest flex items-center gap-3">
                                     <Icon name="Trophy" className="text-yellow-400" />
-                                    SEMANGAT BELAJAR SETIAP HARI!
+                                    SEMANGAT BELAJAR!
                                 </p>
                             </div>
                         </div>
